@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smoke Shop's Best Friend — Order Form</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --deep-purple: #1a0a3c;
+    --med-purple: #3d1a8c;
+    --light-purple: #7b52c1;
+    --teal: #0c6e72;
+    --teal-bright: #14bdba;
+    --teal-glow: rgba(20,189,186,0.15);
+    --purple-glow: rgba(123,82,193,0.15);
+    --cream: #fdf6e3;
+    --off-white: #ede5ff;
+    --soft: #b8a8d8;
+    --gold: #D4A017;
+    --white: #ffffff;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--deep-purple);
+    color: var(--off-white);
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+    background-image:
+      radial-gradient(ellipse at 10% 20%, rgba(20,189,186,0.08) 0%, transparent 50%),
+      radial-gradient(ellipse at 90% 80%, rgba(123,82,193,0.12) 0%, transparent 50%),
+      radial-gradient(ellipse at 50% 50%, rgba(61,26,140,0.3) 0%, transparent 70%);
+  }
+
+  /* floating stars bg */
+  .stars {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+  .star {
+    position: absolute;
+    color: var(--teal-bright);
+    font-size: 14px;
+    opacity: 0.15;
+    animation: twinkle 4s infinite;
+  }
+  @keyframes twinkle {
+    0%, 100% { opacity: 0.1; transform: scale(1); }
+    50% { opacity: 0.3; transform: scale(1.3); }
+  }
+
+  /* HEADER */
+  .header {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    padding: 52px 24px 44px;
+    background: linear-gradient(180deg, rgba(61,26,140,0.6) 0%, transparent 100%);
+    border-bottom: 1px solid rgba(20,189,186,0.2);
+    overflow: hidden;
+  }
+  .header::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, var(--light-purple), var(--teal-bright), var(--light-purple));
+  }
+
+  .header-deco {
+    font-size: 28px;
+    margin-bottom: 12px;
+    letter-spacing: 8px;
+    animation: floatDeco 3s ease-in-out infinite;
+  }
+  @keyframes floatDeco {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-4px); }
+  }
+
+  .brand-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 42px;
+    font-weight: 700;
+    color: var(--teal-bright);
+    line-height: 1.1;
+    margin-bottom: 6px;
+    text-shadow: 0 0 40px rgba(20,189,186,0.4);
+  }
+
+  .brand-tagline {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 18px;
+    color: rgba(237,229,255,0.6);
+    margin-bottom: 16px;
+  }
+
+  .header-pills {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .pill {
+    background: rgba(20,189,186,0.1);
+    border: 1px solid rgba(20,189,186,0.3);
+    border-radius: 20px;
+    padding: 5px 14px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    color: var(--teal-bright);
+    text-transform: uppercase;
+  }
+
+  /* CONTAINER */
+  .container {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 48px 24px 80px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* TRIAL BANNER */
+  .trial-banner {
+    background: linear-gradient(135deg, rgba(61,26,140,0.5), rgba(12,110,114,0.4));
+    border: 1px solid var(--teal-bright);
+    border-radius: 8px;
+    padding: 24px 28px;
+    margin-bottom: 48px;
+    position: relative;
+    overflow: hidden;
+  }
+  .trial-banner::after {
+    content: '✿ ✶ ✿';
+    position: absolute;
+    right: 20px; top: 50%;
+    transform: translateY(-50%);
+    font-size: 20px;
+    color: var(--teal-bright);
+    opacity: 0.3;
+    letter-spacing: 6px;
+  }
+  .trial-title {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    color: var(--teal-bright);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .trial-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    color: var(--off-white);
+    line-height: 1.6;
+  }
+  .trial-text strong { color: var(--teal-bright); }
+
+  /* SECTION */
+  .section { margin-bottom: 40px; }
+
+  .section-label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    color: var(--teal-bright);
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid rgba(20,189,186,0.2);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section-label .deco { font-size: 16px; }
+
+  /* INPUTS */
+  .field { margin-bottom: 20px; }
+
+  label {
+    display: block;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    color: var(--soft);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  label .req { color: var(--teal-bright); }
+
+  input[type="text"],
+  input[type="email"],
+  input[type="tel"],
+  input[type="number"],
+  select,
+  textarea {
+    width: 100%;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(123,82,193,0.3);
+    border-radius: 6px;
+    color: var(--off-white);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    padding: 13px 16px;
+    outline: none;
+    transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
+    -webkit-appearance: none;
+  }
+  input:focus, select:focus, textarea:focus {
+    border-color: var(--teal-bright);
+    background: rgba(20,189,186,0.05);
+    box-shadow: 0 0 0 3px rgba(20,189,186,0.1);
+  }
+  select option { background: #2a1060; }
+  textarea { resize: vertical; min-height: 90px; }
+
+  .field-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  /* PRODUCT CARDS */
+  .product-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .product-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(123,82,193,0.25);
+    border-radius: 8px;
+    padding: 16px;
+    cursor: pointer;
+    transition: all 0.2s;
+    position: relative;
+  }
+  .product-card:hover {
+    border-color: var(--light-purple);
+    background: var(--purple-glow);
+  }
+  .product-card.selected {
+    border-color: var(--teal-bright);
+    background: var(--teal-glow);
+    box-shadow: 0 0 20px rgba(20,189,186,0.1);
+  }
+  .product-card input[type="checkbox"] {
+    position: absolute;
+    top: 12px; right: 12px;
+    width: 16px; height: 16px;
+    accent-color: var(--teal-bright);
+    cursor: pointer;
+  }
+  .product-emoji { font-size: 24px; margin-bottom: 8px; }
+  .product-name {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--off-white);
+    margin-bottom: 3px;
+    padding-right: 20px;
+  }
+  .product-price { font-size: 12px; color: var(--teal-bright); font-weight: 600; }
+  .product-retail { font-size: 11px; color: var(--soft); margin-top: 2px; }
+  .product-qty {
+    margin-top: 10px;
+    display: none;
+  }
+  .product-card.selected .product-qty { display: block; }
+  .product-qty input { padding: 8px 10px; font-size: 13px; }
+
+  /* RADIO */
+  .radio-group { display: flex; flex-direction: column; gap: 10px; }
+  .radio-option {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 14px 16px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(123,82,193,0.2);
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .radio-option:hover { border-color: var(--light-purple); background: var(--purple-glow); }
+  .radio-option input[type="radio"] { accent-color: var(--teal-bright); width: 16px; height: 16px; margin-top: 2px; flex-shrink: 0; }
+  .radio-label { font-size: 14px; color: var(--off-white); font-weight: 500; }
+  .radio-label span { font-size: 12px; color: var(--soft); display: block; margin-top: 3px; font-weight: 400; }
+
+  /* SUBMIT */
+  .submit-btn {
+    width: 100%;
+    padding: 18px;
+    background: linear-gradient(135deg, var(--med-purple), var(--teal));
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.2s;
+    margin-top: 16px;
+    position: relative;
+    overflow: hidden;
+  }
+  .submit-btn::before {
+    content: '';
+    position: absolute;
+    top: 0; left: -100%; width: 100%; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+    transition: left 0.4s;
+  }
+  .submit-btn:hover::before { left: 100%; }
+  .submit-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(20,189,186,0.3); }
+
+  /* SUCCESS */
+  .success {
+    display: none;
+    text-align: center;
+    padding: 80px 24px;
+    animation: fadeUp 0.5s ease;
+  }
+  .success-deco { font-size: 56px; margin-bottom: 24px; letter-spacing: 10px; }
+  .success-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px;
+    color: var(--teal-bright);
+    margin-bottom: 16px;
+  }
+  .success-text { font-size: 16px; color: var(--soft); line-height: 1.8; max-width: 400px; margin: 0 auto; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* FOOTER */
+  .form-footer {
+    text-align: center;
+    padding-top: 32px;
+    border-top: 1px solid rgba(123,82,193,0.2);
+    margin-top: 8px;
+  }
+  .form-footer p { font-size: 12px; color: rgba(184,168,216,0.5); line-height: 1.8; }
+  .form-footer strong { color: var(--soft); }
+  .powered {
+    margin-top: 10px;
+    font-size: 11px;
+    color: rgba(184,168,216,0.35);
+    letter-spacing: 1px;
+  }
+  .powered span { color: var(--gold); font-weight: 700; }
+
+  @media (max-width: 600px) {
+    .brand-name { font-size: 30px; }
+    .product-grid { grid-template-columns: 1fr; }
+    .field-row { grid-template-columns: 1fr; }
+    .trial-banner::after { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- floating stars -->
+<div class="stars" id="stars"></div>
+
+<div class="header">
+  <div class="header-deco">✿ ✶ ✿</div>
+  <div class="brand-name">Smoke Shop's Best Friend</div>
+  <div class="brand-tagline">Good vibes. Great products. Zero drama.</div>
+  <div class="header-pills">
+    <span class="pill">Ottawa & Gatineau</span>
+    <span class="pill">Local Wholesale</span>
+    <span class="pill">Custom 3D Printed</span>
+    <span class="pill">Pay on Delivery</span>
+  </div>
+</div>
+
+<div class="container">
+
+  <div class="trial-banner">
+    <div class="trial-title">✿ Starter Trial Deal</div>
+    <div class="trial-text">
+      5 mixed products for <strong>$25</strong> — retail value <strong>$80–100</strong>.
+      If nothing sells in 2 weeks, we'll refund you. <strong>Zero risk. Serious upside.</strong>
+    </div>
+  </div>
+
+  <div id="orderForm">
+
+    <div class="section">
+      <div class="section-label"><span class="deco">✶</span> Your Shop Info</div>
+      <div class="field-row">
+        <div class="field">
+          <label>Shop / Owner Name <span class="req">*</span></label>
+          <input type="text" id="name" placeholder="Your name or shop name" required>
+        </div>
+        <div class="field">
+          <label>Phone <span class="req">*</span></label>
+          <input type="tel" id="phone" placeholder="613 or 819 number">
+        </div>
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label>Email</label>
+          <input type="email" id="email" placeholder="optional but helpful">
+        </div>
+        <div class="field">
+          <label>Preferred Contact <span class="req">*</span></label>
+          <select id="contact">
+            <option value="">How should we reach you?</option>
+            <option>Text message</option>
+            <option>Phone call</option>
+            <option>Email</option>
+            <option>WhatsApp</option>
+          </select>
+        </div>
+      </div>
+      <div class="field">
+        <label>Shop Location <span class="req">*</span></label>
+        <select id="location">
+          <option value="">Select your area</option>
+          <option>Ottawa — Downtown / Centretown</option>
+          <option>Ottawa — ByWard Market area</option>
+          <option>Ottawa — Hintonburg / Westboro</option>
+          <option>Ottawa — Vanier / East</option>
+          <option>Ottawa — South / Barrhaven</option>
+          <option>Gatineau — Hull / Vieux-Hull</option>
+          <option>Gatineau — Aylmer</option>
+          <option>Gatineau — Buckingham / Other</option>
+          <option>I'll arrange pickup</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-label"><span class="deco">✿</span> Select Your Products</div>
+      <p style="font-size:13px; color: var(--soft); margin-bottom: 16px;">Pick what you want — minimum 10 units total, mix freely. Check a product to set quantity.</p>
+
+      <div class="product-grid">
+        <div class="product-card" onclick="toggleCard(this)">
+          <input type="checkbox" name="products" value="grinder">
+          <div class="product-emoji">🌿</div>
+          <div class="product-name">Herb Grinders</div>
+          <div class="product-price">$8–10 wholesale</div>
+          <div class="product-retail">Retails $18–22 → ~5x margin</div>
+          <div class="product-qty">
+            <label>Qty</label>
+            <input type="number" min="1" placeholder="e.g. 10" onclick="event.stopPropagation()">
+          </div>
+        </div>
+        <div class="product-card" onclick="toggleCard(this)">
+          <input type="checkbox" name="products" value="tray">
+          <div class="product-emoji">🎨</div>
+          <div class="product-name">Rolling Trays</div>
+          <div class="product-price">$6–8 wholesale</div>
+          <div class="product-retail">Retails $14–18 → ~6x margin</div>
+          <div class="product-qty">
+            <label>Qty</label>
+            <input type="number" min="1" placeholder="e.g. 10" onclick="event.stopPropagation()">
+          </div>
+        </div>
+        <div class="product-card" onclick="toggleCard(this)">
+          <input type="checkbox" name="products" value="stash">
+          <div class="product-emoji">🌟</div>
+          <div class="product-name">Stash Boxes</div>
+          <div class="product-price">$10–12 wholesale</div>
+          <div class="product-retail">Retails $22–28 → ~5x margin</div>
+          <div class="product-qty">
+            <label>Qty</label>
+            <input type="number" min="1" placeholder="e.g. 5" onclick="event.stopPropagation()">
+          </div>
+        </div>
+        <div class="product-card" onclick="toggleCard(this)">
+          <input type="checkbox" name="products" value="dab">
+          <div class="product-emoji">💫</div>
+          <div class="product-name">Dab Tool Holders</div>
+          <div class="product-price">$5–7 wholesale</div>
+          <div class="product-retail">Retails $12–15 → ~7x margin</div>
+          <div class="product-qty">
+            <label>Qty</label>
+            <input type="number" min="1" placeholder="e.g. 10" onclick="event.stopPropagation()">
+          </div>
+        </div>
+        <div class="product-card" onclick="toggleCard(this)">
+          <input type="checkbox" name="products" value="pipe">
+          <div class="product-emoji">🌙</div>
+          <div class="product-name">Pipe Stands</div>
+          <div class="product-price">$4–6 wholesale</div>
+          <div class="product-retail">Retails $10–12 → ~8x margin</div>
+          <div class="product-qty">
+            <label>Qty</label>
+            <input type="number" min="1" placeholder="e.g. 10" onclick="event.stopPropagation()">
+          </div>
+        </div>
+        <div class="product-card" onclick="toggleCard(this)">
+          <input type="checkbox" name="products" value="display">
+          <div class="product-emoji">✨</div>
+          <div class="product-name">Display Racks</div>
+          <div class="product-price">$18–22 wholesale</div>
+          <div class="product-retail">Retails $40–50 → ~5x margin</div>
+          <div class="product-qty">
+            <label>Qty</label>
+            <input type="number" min="1" placeholder="e.g. 2" onclick="event.stopPropagation()">
+          </div>
+        </div>
+      </div>
+
+      <div class="field" style="margin-top:16px;">
+        <label>Starter Trial Pack ($25) — 5 Mixed Products</label>
+        <div class="radio-group">
+          <label class="radio-option">
+            <input type="radio" name="trial" value="yes">
+            <div class="radio-label">Yes — send me the $25 Starter Trial Pack
+              <span>5 products, your choice of colors, 1 item with your logo free. Retail value $80–100. Refund if nothing sells in 2 weeks.</span>
+            </div>
+          </label>
+          <label class="radio-option">
+            <input type="radio" name="trial" value="no">
+            <div class="radio-label">No — I'll order from the catalog above
+              <span>Use the product cards above to build your custom order</span>
+            </div>
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-label"><span class="deco">🌿</span> Customization</div>
+      <div class="field-row">
+        <div class="field">
+          <label>Preferred Colors</label>
+          <input type="text" id="colors" placeholder="e.g. purple, teal, black, surprise me">
+        </div>
+        <div class="field">
+          <label>Shop Logo on Items?</label>
+          <select id="logo">
+            <option value="">Select</option>
+            <option>Yes — free on orders 20+ units</option>
+            <option>No logo needed</option>
+            <option>Maybe — let's discuss</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-label"><span class="deco">✶</span> Keychains</div>
+      <p style="font-size:13px; color: var(--soft); margin-bottom:16px;">Want to add keychains to your order? Pick your type below.</p>
+      <div class="radio-group">
+        <label class="radio-option">
+          <input type="radio" name="keychainType" value="none" checked onchange="toggleKC('none')">
+          <div class="radio-label">No keychains this order
+            <span>Skip this section</span>
+          </div>
+        </label>
+        <label class="radio-option">
+          <input type="radio" name="keychainType" value="nfc" onchange="toggleKC('nfc')">
+          <div class="radio-label">NFC Access Key (Amoury)
+            <span>Tap any phone — opens full social profile. Great impulse buy for your customers. $25–60 retail.</span>
+          </div>
+        </label>
+        <label class="radio-option">
+          <input type="radio" name="keychainType" value="standard" onchange="toggleKC('standard')">
+          <div class="radio-label">Standard 3D Printed Keychain — $5–8 wholesale
+            <span>Custom color, shape, and engraving. No NFC. Great add-on product for your shelves.</span>
+          </div>
+        </label>
+        <label class="radio-option">
+          <input type="radio" name="keychainType" value="custom" onchange="toggleKC('custom')">
+          <div class="radio-label">Custom Shape / Design Keychain
+            <span>Your shop logo, a leaf, a mushroom, anything — we'll print it. Pricing on request.</span>
+          </div>
+        </label>
+      </div>
+
+      <div id="kcDetails" style="display:none; margin-top:20px;">
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px;">
+          <div class="field">
+            <label>Shape / Theme</label>
+            <input type="text" id="kcShape" placeholder="e.g. leaf, mushroom, your logo, surprise me">
+          </div>
+          <div class="field">
+            <label>Quantity</label>
+            <input type="text" id="kcQty" placeholder="e.g. 10, 20">
+          </div>
+        </div>
+        <div class="field">
+          <label>Text / Name to Engrave</label>
+          <input type="text" id="kcEngrave" placeholder="e.g. shop name, initials">
+        </div>
+      </div>
+
+      <div id="nfcTiers" style="display:none; margin-top:20px;">
+        <div class="radio-group">
+          <label class="radio-option">
+            <input type="radio" name="nfcTier" value="basic">
+            <div class="radio-label">Basic Access Key — $25 <span>NFC + 1 link</span></div>
+          </label>
+          <label class="radio-option">
+            <input type="radio" name="nfcTier" value="pro">
+            <div class="radio-label">Pro Access Key — $40 <span>NFC + full social profile setup</span></div>
+          </label>
+          <label class="radio-option">
+            <input type="radio" name="nfcTier" value="brand">
+            <div class="radio-label">Brand Access Key — $60 <span>Custom color + engraving + full profile</span></div>
+          </label>
+          <label class="radio-option">
+            <input type="radio" name="nfcTier" value="bundle">
+            <div class="radio-label">Shop Bundle x10 — $320 <span>Resell to your customers — 7x margin</span></div>
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-label"><span class="deco">✶</span> Payment & Delivery</div>
+      <div class="radio-group">
+        <label class="radio-option">
+          <input type="radio" name="payment" value="cod">
+          <div class="radio-label">Cash on Delivery
+            <span>Pay when your order arrives — no upfront payment, no risk</span>
+          </div>
+        </label>
+        <label class="radio-option">
+          <input type="radio" name="payment" value="etransfer">
+          <div class="radio-label">Interac E-Transfer
+            <span>Send e-transfer before delivery — details sent on confirmation</span>
+          </div>
+        </label>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-label"><span class="deco">✿</span> Anything Else?</div>
+      <div class="field">
+        <label>Notes / How did you hear about us?</label>
+        <textarea id="notes" placeholder="Any special requests, questions, or a good word about where you found us..."></textarea>
+      </div>
+    </div>
+
+    <button class="submit-btn" onclick="submitForm()">✿ Send My Order ✿</button>
+
+    <div class="form-footer">
+      <p>We'll confirm your order within <strong>24 hours</strong> by your preferred contact method</p>
+      <p>Delivery across <strong>Ottawa & Gatineau</strong> in 3–7 business days · Service en français disponible</p>
+      <div class="powered">Powered by <span>AMOURY</span></div>
+    </div>
+
+  </div>
+
+  <div class="success" id="successMsg">
+    <div class="success-deco">✿ ✶ ✿</div>
+    <div class="success-title">Order Sent!</div>
+    <div class="success-text">
+      Good vibes incoming — we'll be in touch within 24 hours to confirm everything.<br><br>
+      <span style="color: var(--teal-bright); font-style: italic;">Good vibes. Great products. Zero drama.</span>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  // Generate floating stars
+  const starsContainer = document.getElementById('stars');
+  const starChars = ['✿', '✶', '★', '✦', '✧', '✵'];
+  for (let i = 0; i < 30; i++) {
+    const star = document.createElement('div');
+    star.className = 'star';
+    star.textContent = starChars[Math.floor(Math.random() * starChars.length)];
+    star.style.left = Math.random() * 100 + '%';
+    star.style.top = Math.random() * 100 + '%';
+    star.style.animationDelay = Math.random() * 4 + 's';
+    star.style.animationDuration = (3 + Math.random() * 4) + 's';
+    star.style.fontSize = (10 + Math.random() * 14) + 'px';
+    starsContainer.appendChild(star);
+  }
+
+  function toggleCard(card) {
+    const cb = card.querySelector('input[type="checkbox"]');
+    cb.checked = !cb.checked;
+    card.classList.toggle('selected', cb.checked);
+  }
+
+  function toggleKC(type) {
+    document.getElementById('kcDetails').style.display = (type === 'standard' || type === 'custom') ? 'block' : 'none';
+    document.getElementById('nfcTiers').style.display = type === 'nfc' ? 'block' : 'none';
+  }
+
+  function submitForm() {
+    const name = document.getElementById('name').value.trim();
+    const phone = document.getElementById('phone').value.trim();
+    const location = document.getElementById('location').value;
+    const contact = document.getElementById('contact').value;
+    const payment = document.querySelector('input[name="payment"]:checked');
+
+    if (!name || !phone || !location || !contact || !payment) {
+      alert('Please fill in all required fields and select a payment method.');
+      return;
+    }
+
+    const products = [...document.querySelectorAll('input[name="products"]:checked')]
+      .map(cb => cb.value).join(', ') || 'None selected';
+    const trial = document.querySelector('input[name="trial"]:checked');
+
+    const kcType = document.querySelector('input[name="keychainType"]:checked');
+    const nfcTier = document.querySelector('input[name="nfcTier"]:checked');
+
+    const data = {
+      'Shop / Name': name,
+      'Keychain Type': kcType ? kcType.value : 'none',
+      'NFC Tier': nfcTier ? nfcTier.value : '—',
+      'KC Shape': document.getElementById('kcShape') ? document.getElementById('kcShape').value : '',
+      'KC Qty': document.getElementById('kcQty') ? document.getElementById('kcQty').value : '',
+      'KC Engrave': document.getElementById('kcEngrave') ? document.getElementById('kcEngrave').value : '',
+      Phone: phone,
+      Email: document.getElementById('email').value,
+      'Preferred Contact': contact,
+      Location: location,
+      'Trial Pack': trial ? trial.value : '—',
+      Products: products,
+      Colors: document.getElementById('colors').value,
+      'Logo on Items': document.getElementById('logo').value,
+      Payment: payment.value,
+      Notes: document.getElementById('notes').value,
+    };
+
+    const body = Object.entries(data).map(([k,v]) => `${k}: ${v || '—'}`).join('\n');
+    const subject = `SSBF Order — ${name} — Ottawa/Gatineau`;
+    window.location.href = `mailto:shopamoury@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+
+    document.getElementById('orderForm').style.display = 'none';
+    document.getElementById('successMsg').style.display = 'block';
+  }
+</script>
+</body>
+</html>
